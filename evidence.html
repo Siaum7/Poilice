@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evidence Vault — truVOX</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/logos/truvox-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/responsive.css" />
+  </head>
+  <body data-page="police-evidence">
+    <div class="tv-workspace-shell">
+      <header class="tv-topbar">
+        <div class="tv-topbar-inner">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <button type="button" id="tv-mobile-menu-btn" class="tv-mobile-menu-btn" aria-label="Toggle navigation menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <a href="../../index.html" style="text-decoration:none;"><span class="tv-wordmark tv-wordmark-dark"><img src="../../assets/logos/truvox-mark.svg" width="24" height="24" alt="" /><span class="tv-wordmark-text compact">tru<span class="accent">VOX</span></span></span></a>
+            <span id="topbar-role-badge" class="tv-workspace-badge">POLICE OFFICER WORKSPACE</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div class="tv-lang-toggle" role="group" aria-label="Language selector"><span class="tv-lang-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><button type="button" class="tv-lang-btn active" data-set-lang="en">EN</button><button type="button" class="tv-lang-btn" data-set-lang="bn">বাংলা</button></div>
+            <a href="./notifications.html" class="tv-notif-bell" aria-label="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> <span id="topbar-notif-count" class="tv-notif-count tv-hidden">0</span></a>
+            <div class="tv-user-chip" style="text-align:right;font-size:0.8rem;"><div id="topbar-user-name" style="font-weight:600;color:#FFFFFF;"></div><div id="topbar-user-sub" style="font-size:0.72rem;color:#A7C7C8;"></div></div>
+            <button type="button" id="tv-logout-btn" class="tv-btn tv-btn-sm" style="background:#22424D;color:#FFFFFF;border-color:#365C68;"><span class="tv-logout-label" data-i18n="logout">Sign Out</span></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="tv-workspace-body">
+        <div id="tv-sidebar-backdrop" class="tv-sidebar-backdrop tv-hidden" aria-hidden="true"></div>
+        <aside id="tv-sidebar" class="tv-sidebar" aria-label="Police Officer navigation">
+          <nav class="tv-sidebar-nav">
+            <a href="./dashboard.html" class="tv-sidebar-link" data-i18n="overview">Overview</a>
+            <a href="./complaints.html" class="tv-sidebar-link" data-i18n="complaintInbox">Complaint Inbox</a>
+            <a href="./cases.html" class="tv-sidebar-link" data-i18n="myCases">My Cases</a>
+            <a href="./evidence.html" class="tv-sidebar-link active" aria-current="page" data-i18n="evidence">Evidence Vault</a>
+            <a href="./visits.html" class="tv-sidebar-link" data-i18n="investigationVisits">Investigation Visits</a>
+            <a href="./notifications.html" class="tv-sidebar-link" data-i18n="notifications">Notifications</a>
+          </nav>
+          <div class="tv-sidebar-footer"><div>Vatara PS · DMP Gulshan Division</div></div>
+        </aside>
+
+        <main class="tv-main-content">
+          <h1 style="font-size:1.5rem;margin-bottom:0.35rem;">Evidence Integrity Vault (Web Crypto Demo)</h1>
+          <p style="color:var(--secondary-text);font-size:0.88rem;margin-bottom:1rem;">
+            Digital evidence metadata register with browser Web Crypto API SHA-256 comparison. Select a local file on any record to verify whether its bytes match the stored digest.
+          </p>
+
+          <div class="tv-sheet-padded" style="margin-bottom:1rem;">
+            <input id="ev-search" type="search" class="tv-input" placeholder="Search by evidence ID, filename, or SHA-256 hash..." />
+          </div>
+
+          <div id="ev-result-banner" class="tv-hidden" style="margin-bottom:0.85rem;"></div>
+
+          <div class="tv-table-wrap">
+            <table class="tv-table">
+              <thead><tr><th>Evidence ID &amp; File</th><th>Type / Size</th><th>SHA-256 Fingerprint</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="ev-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="tv-notice" style="font-size:0.8rem;margin-top:0.85rem;">
+            <strong>Evidence Integrity Scope:</strong> Matching SHA-256 hashes indicate identical file bytes. A hash does not independently prove the original authenticity of a file. A frontend-only application cannot guarantee tamper-proof evidence storage.
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="ev-history-modal" class="tv-modal-backdrop tv-hidden" role="dialog" aria-modal="true" aria-label="Verification History">
+      <div class="tv-modal">
+        <div class="tv-modal-header"><h3 id="ev-history-title" style="margin:0;font-size:1.05rem;">Verification History</h3><button type="button" class="tv-btn tv-btn-ghost tv-btn-sm" data-close-modal><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        <div id="ev-history-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="../../js/app.js"></script>
+  </body>
+</html>
